@@ -1,0 +1,7 @@
+{
+  "name": "Aura Clinical Voice Agent",
+  "description": "Real-time multilingual voice AI agent for clinical appointment booking with contextual memory and outbound campaign support.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

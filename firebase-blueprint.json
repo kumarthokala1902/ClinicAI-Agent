@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "Patient": {
+      "title": "Patient",
+      "description": "Patient profile and history",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "languagePreference": { "type": "string", "enum": ["en", "hi", "ta", "te"] },
+        "lastInteraction": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "phone"]
+    },
+    "Doctor": {
+      "title": "Doctor",
+      "description": "Clinical doctor information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "specialty": { "type": "string" },
+        "availability": { "type": "object" }
+      },
+      "required": ["id", "name", "specialty"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Clinical appointment record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "patientId": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "startTime": { "type": "string", "format": "date-time" },
+        "endTime": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["scheduled", "cancelled", "completed", "rescheduled"] },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "patientId", "doctorId", "startTime", "status"]
+    }
+  },
+  "firestore": {
+    "patients": {
+      "schema": "Patient",
+      "description": "Collection of patients"
+    },
+    "doctors": {
+      "schema": "Doctor",
+      "description": "Collection of doctors"
+    },
+    "appointments": {
+      "schema": "Appointment",
+      "description": "Collection of appointments"
+    }
+  }
+}
